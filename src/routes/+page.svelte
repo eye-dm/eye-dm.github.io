@@ -55,7 +55,7 @@
 
 <header class="hero">
 	<nav class="wrap nav" aria-label="Main">
-		<a class="brand" href="/" translate="no"><img src="/icon.svg" alt="" width="34" height="34" />eye-dm</a>
+		<a class="brand" href="/" translate="no"><img src="/logo-white.svg" alt="" width="38" height="38" />eye-dm</a>
 		<ul class="links">
 			<li><a href="#features">Features</a></li>
 			<li><a href="#questions">Questions</a></li>
@@ -219,7 +219,7 @@
 
 <footer class="footer">
 	<div class="wrap foot">
-		<a class="brand" href="/" translate="no"><img src="/icon.svg" alt="" width="28" height="28" />eye-dm</a>
+		<a class="brand" href="/" translate="no"><img src="/logo-white.svg" alt="" width="32" height="32" />eye-dm</a>
 		<a href={RELEASES_PAGE}>Releases on GitHub</a>
 		<span>© {year} eye-dm</span>
 	</div>
@@ -232,7 +232,6 @@
 	.nav { display: flex; align-items: center; gap: 24px; height: 76px; }
 	.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: inherit; text-decoration: none; }
 	.brand:hover { color: inherit; }
-	.brand img { border-radius: 8px; }
 	.links { display: flex; gap: 6px; list-style: none; margin: 0 0 0 auto; padding: 0; }
 	.links a, .nav-cta { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 10px; transition: background-color 0.15s; }
 	.links a:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
