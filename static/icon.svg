@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B8CFF"/><stop offset="1" stop-color="#1747C9"/></linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8FF"/></linearGradient>
+  </defs>
+  <!-- macOS icon grid: 824px rounded square centred in 1024 -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <!-- the eye -->
+  <path d="M212 512 C 312 342, 712 342, 812 512 C 712 682, 312 682, 212 512 Z" fill="none" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+  <circle cx="512" cy="512" r="98" fill="url(#iris)"/>
+  <!-- download arrow as the pupil -->
+  <path d="M512 458 V 560 M 470 520 L 512 564 L 554 520" fill="none" stroke="#1747C9" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

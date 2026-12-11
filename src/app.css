@@ -1,0 +1,41 @@
+:root {
+	--brand: #1f56d8;
+	--brand-dark: #1747c9;
+	--brand-deep: #0f2f8f;
+	--brand-light: #3b8cff;
+	--ink: #0f172a;
+	--muted: #475569;
+	--line: #e2e8f0;
+	--soft: #f5f8ff;
+	--coral: #f0524f;
+	--coral-soft: #ffeceb;
+	--radius: 18px;
+	--max: 1180px;
+	--gutter: clamp(16px, 4vw, 40px);
+	color-scheme: light;
+	font-family: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	color: var(--ink);
+	background: #fff;
+	-webkit-text-size-adjust: 100%;
+	-webkit-tap-highlight-color: rgb(31 86 216 / 0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--brand); }
+a:hover { color: var(--brand-deep); }
+[id] { scroll-margin-top: 88px; }
+:focus-visible { outline: 3px solid var(--brand-light); outline-offset: 3px; border-radius: 6px; }
+@media (pointer: fine) { html { overscroll-behavior: none; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+/* On the blue bands the default ring would vanish. */
+.hero :focus-visible, .stats :focus-visible { outline-color: #fff; }
