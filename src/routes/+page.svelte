@@ -22,15 +22,14 @@
 	// A Mac whose chip we couldn't read: offer the other Mac build right under the button.
 	const otherMac = $derived<Build | null>(visitor.sure ? null : build === 'mac-arm' ? 'mac-intel' : build === 'mac-intel' ? 'mac-arm' : null);
 
-	const TITLE = 'eye-dm: Fast Download Manager for Mac & Windows, with YouTube';
+	const TITLE = 'eye-dm: Free Download Manager for Mac & Windows, with YouTube';
 	const DESCRIPTION =
-		'A download manager like IDM, native on Mac and Windows: up to 32 connections per file, resume after any interruption, YouTube videos in up to 4K. No account, no ads, no tracking.';
+		'A free download manager like IDM, for Mac and Windows: faster downloads over up to 32 connections, resume after any interruption, YouTube videos in up to 4K. No account, no ads.';
 
-	const DIFFERENT = [
-		{ title: 'Mac and Windows', text: 'IDM is Windows only. eye-dm runs natively on Apple silicon Macs, Intel Macs and Windows.' },
-		{ title: 'Built on Open Source', text: 'Video downloads use yt-dlp and FFmpeg, updated automatically.' },
-		{ title: 'No Account, No Tracking', text: 'Nothing to sign up for. No ads, no analytics.' },
-		{ title: 'Signed Updates', text: 'Every update is verified before it installs, and you choose when.' }
+	const VERSUS = [
+		{ label: 'Price', idm: 'Paid, after a 30-day trial', us: 'Free' },
+		{ label: 'Source code', idm: 'Closed', us: 'Open source' },
+		{ label: 'Runs on', idm: 'Windows', us: 'Mac and Windows' }
 	];
 
 	const WHY = [
@@ -49,7 +48,7 @@
 	const FAQ = [
 		{
 			q: 'How is eye-dm different from Internet Download Manager (IDM)?',
-			a: 'eye-dm works the way IDM users expect: several connections per file, resume, browser takeover, categories, queues, a scheduler and a site grabber. Unlike IDM, it runs natively on Mac (Apple silicon and Intel) as well as Windows, uses open-source tools for video downloads, and needs no account.'
+			a: 'eye-dm works the way IDM users expect: several connections per file, resume, browser takeover, categories, queues, a scheduler and a site grabber. Unlike IDM, it’s free, open source, and runs natively on Mac (Apple silicon and Intel) as well as Windows.'
 		},
 		{
 			q: 'How do I download a YouTube video with eye-dm?',
@@ -164,20 +163,23 @@
 		</div>
 	</section>
 
-	<section id="different" class="wrap different" aria-labelledby="different-title">
-		<div class="section-head">
-			<p class="kicker">What makes it different</p>
-			<h2 id="different-title">Like IDM, Now on Mac Too</h2>
-			<p>Familiar if you’ve used Internet Download Manager. Different where it counts.</p>
+	<section id="different" class="wrap versus" aria-labelledby="different-title">
+		<div class="versus-text">
+			<p class="kicker">eye-dm vs. IDM</p>
+			<h2 id="different-title">Like IDM.<br /><span class="free">But free.</span></h2>
+			<p>Everything you liked about Internet Download Manager, without the licence key, and on your Mac too.</p>
 		</div>
-		<div class="diff-grid">
-			{#each DIFFERENT as d (d.title)}
-				<article class="diff">
-					<h3>{d.title}</h3>
-					<p>{d.text}</p>
-				</article>
-			{/each}
-		</div>
+		<table class="versus-table">
+			<caption class="visually-hidden">Internet Download Manager compared with eye-dm</caption>
+			<thead>
+				<tr><td></td><th scope="col" class="idm"><span class="long">Internet Download Manager</span><abbr class="short" title="Internet Download Manager">IDM</abbr></th><th scope="col" class="us"><span class="us-head"><img src="/logo-white.svg" alt="" width="30" height="30" />eye-dm</span></th></tr>
+			</thead>
+			<tbody>
+				{#each VERSUS as v (v.label)}
+					<tr><th scope="row">{v.label}</th><td class="idm">{v.idm}</td><td class="us"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" /></svg>{v.us}</td></tr>
+				{/each}
+			</tbody>
+		</table>
 	</section>
 
 	<section id="features" class="wrap why" aria-labelledby="why-title">
@@ -328,12 +330,28 @@
 	.feature-text { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 	.feature-text > p:not(.kicker):not(.small) { color: var(--muted); }
 
-	/* What makes it different */
-	.different { padding-top: clamp(72px, 10vw, 120px); }
-	.diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; margin-top: 40px; }
-	.diff { padding: 26px 24px; border-radius: var(--radius); background: var(--soft); border-top: 4px solid var(--brand); }
-	.diff h3 { margin-bottom: 8px; }
-	.diff p { color: var(--muted); font-size: 15.5px; }
+	/* eye-dm vs. IDM: a spec sheet, eye-dm's column raised */
+	.versus { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(80px, 11vw, 140px); }
+	.versus-text { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+	.versus-text h2 { font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.035em; }
+	.free { color: var(--brand); position: relative; white-space: nowrap; }
+	.free::after { content: ''; position: absolute; left: 0; right: 0.3em; bottom: -0.06em; height: 0.14em; border-radius: 99px; background: var(--coral); transform: rotate(-1.5deg); transform-origin: left; }
+	.versus-text > p:last-child { color: var(--muted); font-size: 18px; max-width: 30ch; margin-top: 10px; }
+	.versus-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: clamp(15px, 1.7vw, 18px); }
+	.versus-table th, .versus-table td { padding: 20px 18px; text-align: left; vertical-align: middle; }
+	.versus-table tbody th { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-top: 1px dashed var(--line); white-space: nowrap; }
+	.versus-table thead th { font-size: 15px; font-weight: 700; }
+	.versus-table .idm { color: #64748b; border-top: 1px dashed var(--line); }
+	.versus-table thead .idm { border-top: 0; color: var(--muted); }
+	.versus-table .us { background: var(--brand); color: #fff; font-weight: 700; }
+	.versus-table thead .us { border-radius: 18px 18px 0 0; font-size: 17px; padding-top: 22px; }
+	.us-head { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+	.us-head img { margin: -2px 0 -2px -4px; }
+	.short { display: none; text-decoration: none; }
+	.versus-table tbody .us { border-top: 1px solid rgb(255 255 255 / 0.16); }
+	.versus-table tbody tr:last-child .us { border-radius: 0 0 18px 18px; padding-bottom: 24px; }
+	.versus-table .us svg { width: 20px; height: 20px; margin-right: 10px; vertical-align: -4px; fill: none; stroke: #9be7b0; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+	.versus-table tbody .us { box-shadow: 0 24px 40px -28px rgb(15 35 100 / 0.8); }
 
 	/* Why cards */
 	.why { padding-top: clamp(72px, 10vw, 120px); }
@@ -391,8 +409,15 @@
 	.build-get { margin-top: 12px; color: var(--brand); font-weight: 700; font-size: 15px; }
 	.badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--brand); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
 
+	@media (max-width: 600px) {
+		.versus-table th, .versus-table td { padding: 14px 10px; }
+		.versus-table tbody th { font-size: 11px; letter-spacing: 0.05em; white-space: normal; }
+		.long { display: none; }
+		.short { display: inline; }
+		.versus-table .us svg { display: none; }
+	}
 	@media (max-width: 860px) {
-		.feature, .faq { grid-template-columns: 1fr; }
+		.feature, .faq, .versus { grid-template-columns: 1fr; }
 		.flip .feature-text { order: 0; }
 	}
 </style>
