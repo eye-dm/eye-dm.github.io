@@ -35,11 +35,6 @@
 
 	const WHY = [
 		{
-			title: 'Up to 32 Connections',
-			text: 'eye-dm downloads several parts of a file at once, so big files finish sooner.',
-			icon: '<path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 4l3 3-3 3"/>'
-		},
-		{
 			title: 'Resume Anytime',
 			text: 'Lost Wi-Fi or a restart? It continues where it stopped. Link expired? Paste a new one and keep going.',
 			icon: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>'
@@ -49,11 +44,6 @@
 			text: 'Download as usual in Chrome, Edge, Brave, Vivaldi, Chromium or Firefox. Logins and cookies come along.',
 			icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
 		},
-		{
-			title: 'Sorted Automatically',
-			text: 'Files land in folders by type: Compressed, Documents, Music, Programs and Video.',
-			icon: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
-		}
 	];
 
 	const FAQ = [
@@ -194,7 +184,7 @@
 		<div class="section-head">
 			<p class="kicker">Why eye-dm</p>
 			<h2 id="why-title">Why Use a Download Manager?</h2>
-			<p>Your browser downloads over one connection and often can’t resume. eye-dm fixes both.</p>
+			<p>Your browser loses big downloads when something goes wrong. eye-dm doesn’t.</p>
 		</div>
 		<div class="cards">
 			{#each WHY as w (w.title)}
@@ -347,7 +337,7 @@
 
 	/* Why cards */
 	.why { padding-top: clamp(72px, 10vw, 120px); }
-	.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; margin-top: 40px; }
+	.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin: 40px auto 0; max-width: 820px; }
 	.card { padding: 28px 24px; border-radius: var(--radius); background: #fff; box-shadow: 0 12px 40px -18px rgb(15 35 100 / 0.3), 0 0 0 1px var(--line); }
 	.card h3 { margin: 16px 0 8px; }
 	.card p { color: var(--muted); font-size: 15.5px; }
