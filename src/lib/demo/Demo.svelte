@@ -11,6 +11,7 @@
 	let width = $state(STAGE.w);
 	let visible = true;
 	let reduced = $state(false);
+	let frozen = $state(false); // ?demo=<ms>: a still for screenshots, no controls
 
 	const f = $derived(frame(t));
 	// Reduced motion shows a still with the whole window in view.
@@ -21,7 +22,10 @@
 		reduced = mq.matches;
 		// ?demo=<ms> freezes the demo at that moment (screenshots, checks).
 		const at = new URLSearchParams(location.search).get('demo');
-		if (at !== null) t = Number(at) || 0;
+		if (at !== null) {
+			t = Number(at) || 0;
+			frozen = true;
+		}
 		else if (reduced) t = STILL;
 		else playing = true;
 		let last = performance.now();
@@ -165,10 +169,10 @@
 			<div class="fade" style:opacity={reduced && !playing ? 0 : f.fade}></div>
 		</div>
 	</div>
-	<button class="play" onclick={() => (playing = !playing)} aria-label={playing ? 'Pause the demo' : 'Play the demo'}>
+	{#if !frozen}<button class="play" onclick={() => (playing = !playing)} aria-label={playing ? 'Pause the demo' : 'Play the demo'}>
 		{#if playing}<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor" /></svg>
 		{:else}<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2v10l8.5-5z" fill="currentColor" /></svg>{/if}
-	</button>
+	</button>{/if}
 </figure>
 
 <style>
