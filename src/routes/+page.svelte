@@ -27,43 +27,31 @@
 		'A download manager like IDM, native on Mac and Windows: up to 32 connections per file, resume after any interruption, YouTube videos in up to 4K. No account, no ads, no tracking.';
 
 	const DIFFERENT = [
-		{
-			title: 'Native on Mac and Windows',
-			text: 'Internet Download Manager runs only on Windows. eye-dm is a native app for Macs with Apple silicon, Intel Macs and Windows, with the same features on every computer.'
-		},
-		{
-			title: 'Built on Open Source',
-			text: 'Video downloads use yt-dlp and FFmpeg, two of the most widely trusted open-source tools. eye-dm keeps them up to date by itself, so it keeps pace when video sites change.'
-		},
-		{
-			title: 'No Account, No Ads, No Tracking',
-			text: 'There is nothing to sign up for and nothing watching you. eye-dm talks only to the servers you download from and to GitHub for its own updates.'
-		},
-		{
-			title: 'Safe Updates, Built With Rust',
-			text: 'eye-dm is written in Rust, a language built for speed and reliability. Every update is cryptographically signed and verified before it installs, and you decide when.'
-		}
+		{ title: 'Mac and Windows', text: 'IDM is Windows only. eye-dm runs natively on Apple silicon Macs, Intel Macs and Windows.' },
+		{ title: 'Built on Open Source', text: 'Video downloads use yt-dlp and FFmpeg, updated automatically.' },
+		{ title: 'No Account, No Tracking', text: 'Nothing to sign up for. No ads, no analytics.' },
+		{ title: 'Signed Updates', text: 'Every update is verified before it installs, and you choose when.' }
 	];
 
 	const WHY = [
 		{
-			title: 'Up to 32 Connections per File',
-			text: 'Your browser fetches a file over one connection. eye-dm downloads several parts at once, and when a part finishes early, its connection takes over from the slowest one. On fast lines that often makes big downloads several times quicker.',
+			title: 'Up to 32 Connections',
+			text: 'eye-dm downloads several parts of a file at once, so big files finish sooner.',
 			icon: '<path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 4l3 3-3 3"/>'
 		},
 		{
-			title: 'Downloads That Survive Anything',
-			text: 'Lost Wi-Fi, a sleeping laptop, a restart: eye-dm keeps every byte it already has and carries on from there. If a link expires halfway, give it a fresh one and the download continues instead of starting over.',
+			title: 'Resume Anytime',
+			text: 'Lost Wi-Fi or a restart? It continues where it stopped. Link expired? Paste a new one and keep going.',
 			icon: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>'
 		},
 		{
 			title: 'Takes Over From Your Browser',
-			text: 'Click a download link as usual. The eye-dm extension for Chrome, Edge, Brave, Vivaldi, Chromium and Firefox hands it over together with its cookies, so files behind a login download too.',
+			text: 'Download as usual in Chrome, Edge, Brave, Vivaldi, Chromium or Firefox. Logins and cookies come along.',
 			icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
 		},
 		{
-			title: 'Every File in Its Place',
-			text: 'Downloads are sorted by type into Compressed, Documents, Music, Programs and Video, each saved to its own folder. Search the list, sort it, and find any past download in seconds.',
+			title: 'Sorted Automatically',
+			text: 'Files land in folders by type: Compressed, Documents, Music, Programs and Video.',
 			icon: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
 		}
 	];
@@ -190,7 +178,7 @@
 		<div class="section-head">
 			<p class="kicker">What makes it different</p>
 			<h2 id="different-title">Like IDM, Now on Mac Too</h2>
-			<p>If you’ve used Internet Download Manager on Windows, eye-dm will feel familiar. Here’s what it does differently.</p>
+			<p>Familiar if you’ve used Internet Download Manager. Different where it counts.</p>
 		</div>
 		<div class="diff-grid">
 			{#each DIFFERENT as d (d.title)}
@@ -205,8 +193,8 @@
 	<section id="features" class="wrap why" aria-labelledby="why-title">
 		<div class="section-head">
 			<p class="kicker">Why eye-dm</p>
-			<h2 id="why-title">Why Use a Download Manager Instead of Your Browser?</h2>
-			<p>Browsers are made for web pages, not for 6&nbsp;GB disk images over hotel Wi-Fi. eye-dm is built for exactly that.</p>
+			<h2 id="why-title">Why Use a Download Manager?</h2>
+			<p>Your browser downloads over one connection and often can’t resume. eye-dm fixes both.</p>
 		</div>
 		<div class="cards">
 			{#each WHY as w (w.title)}
