@@ -26,7 +26,7 @@
 
 	<h2>This Website</h2>
 	<p>
-		This site sets no cookies and uses no analytics or advertising. To show the right download button, your browser checks your computer type locally; that never leaves your browser. The page also asks GitHub’s public API for the latest eye-dm version, so GitHub sees that request. The site is hosted on Vercel, which keeps standard server logs (such as IP address, browser and time of request) to run and secure its service.
+		This site sets no cookies and uses no analytics or advertising. To show the right download button, your browser checks your computer type locally; that never leaves your browser. The page also asks GitHub’s public API for the latest eye-dm version, so GitHub sees that request. The site is hosted on GitHub Pages; GitHub logs visitors’ IP addresses to run and secure the service, as described in GitHub’s privacy statement.
 	</p>
 
 	<h2>Children</h2>

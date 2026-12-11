@@ -1,7 +1,8 @@
 # eye-dm site
 
 Landing page for eye-dm (download manager for macOS and Windows). SvelteKit, prerendered to static
-files (`build/`) with adapter-static.
+files (`build/`) with adapter-static. Every push to main is published on GitHub Pages by
+`.github/workflows/deploy.yml` (repo `eye-dm/eye-dm.github.io`, site https://eye-dm.github.io).
 
 ```sh
 npm install
