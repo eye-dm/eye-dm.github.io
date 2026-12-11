@@ -28,7 +28,7 @@
 
 	const VERSUS = [
 		{ label: 'Price', idm: 'Paid, after a 30-day trial', us: 'Free' },
-		{ label: 'Source code', idm: 'Closed', us: 'Open source' },
+		{ label: 'Open source', idm: 'No', us: 'Built on yt-dlp & FFmpeg' },
 		{ label: 'Runs on', idm: 'Windows', us: 'Mac and Windows' }
 	];
 
@@ -48,7 +48,7 @@
 	const FAQ = [
 		{
 			q: 'How is eye-dm different from Internet Download Manager (IDM)?',
-			a: 'eye-dm works the way IDM users expect: several connections per file, resume, browser takeover, categories, queues, a scheduler and a site grabber. Unlike IDM, it’s free, open source, and runs natively on Mac (Apple silicon and Intel) as well as Windows.'
+			a: 'eye-dm works the way IDM users expect: several connections per file, resume, browser takeover, categories, queues, a scheduler and a site grabber. Unlike IDM, it’s free, built on open-source tools, and runs natively on Mac (Apple silicon and Intel) as well as Windows.'
 		},
 		{
 			q: 'How do I download a YouTube video with eye-dm?',
